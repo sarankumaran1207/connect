@@ -1,0 +1,180 @@
+// Version: 3.0.0
+type ApplicationId__52996827 = ApplicationId__702901380;
+type ApplicationId__702901380 = Nat;
+type Application__678882009 =
+  {
+    appliedAt : Timestamp__1056154367;
+    email : Text;
+    id : ApplicationId__52996827;
+    interviewId : ?InterviewId__419868766;
+    message : Text;
+    name : Text;
+    phone : Text;
+    qualification : Text;
+    skills : Text
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type InterviewId__419868766 = InterviewId__480311998;
+type InterviewId__480311998 = Nat;
+type InterviewId__507521920 = InterviewId__480311998;
+type Interview__489315780 =
+  {
+    company : Text;
+    createdAt : Timestamp__902816084;
+    date : Text;
+    description : Text;
+    id : InterviewId__507521920;
+    isActive : Bool;
+    jobRole : Text;
+    location : Text;
+    time : Text
+  };
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type OldUserId__580276348 = Principal;
+type OldUser__655922588 =
+  {
+    createdAt : Int;
+    email : Text;
+    fullName : Text;
+    id : OldUserId__580276348;
+    passwordHash : Text
+  };
+type ShiftJobId__1067587738 = Nat;
+type ShiftJobId__174354847 = ShiftJobId__1067587738;
+type ShiftJob__786205881 =
+  {
+    company : Text;
+    createdAt : Int;
+    description : Text;
+    id : ShiftJobId__174354847;
+    isActive : Bool;
+    jobRole : Text;
+    location : Text;
+    shiftEnd : Text;
+    shiftStart : Text;
+    shiftType : Text
+  };
+type Timestamp__1056154367 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__902816084 = Timestamp__301639476;
+type UserId__1043627770 = Principal;
+type UserProfile__277265826 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    fullName : Text;
+    id : UserId__1043627770
+  };
+type UserRole__686137147 = {#admin; #guest; #user};
+actor ({
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__222667396<Principal, UserRole__686137147>
+    };
+  in applications :
+    {
+      var blockIndex : Nat;
+      var blocks :
+        [var [var ?{
+                     appliedAt : Int;
+                     email : Text;
+                     id : Nat;
+                     interviewId : ?Nat;
+                     message : Text;
+                     name : Text;
+                     phone : Text;
+                     qualification : Text;
+                     skills : Text
+                   }]];
+      var elementIndex : Nat
+    };
+  in emailByNorm : Map__222667396<Text, Principal>;
+  in interviews :
+    {
+      var blockIndex : Nat;
+      var blocks :
+        [var [var ?{
+                     company : Text;
+                     createdAt : Int;
+                     date : Text;
+                     description : Text;
+                     id : Nat;
+                     isActive : Bool;
+                     jobRole : Text;
+                     location : Text;
+                     time : Text
+                   }]];
+      var elementIndex : Nat
+    };
+  in nextApplicationId : {var value : Nat};
+  in nextInterviewId : {var value : Nat};
+  in nextShiftJobId : {var value : Nat};
+  in shiftJobs :
+    {
+      var blockIndex : Nat;
+      var blocks :
+        [var [var ?{
+                     company : Text;
+                     createdAt : Int;
+                     description : Text;
+                     id : Nat;
+                     isActive : Bool;
+                     jobRole : Text;
+                     location : Text;
+                     shiftEnd : Text;
+                     shiftStart : Text;
+                     shiftType : Text
+                   }]];
+      var elementIndex : Nat
+    };
+  in users : Map__222667396<OldUserId__580276348, OldUser__655922588>
+}, {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__222667396<Principal, UserRole__686137147>
+    };
+  stable applications :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Application__678882009]];
+      var elementIndex : Nat__1040412405
+    };
+  stable emailByNorm :
+    {
+      var root : Node__1000929467<Text, Principal>;
+      var size : Nat__1040412405
+    };
+  stable interviews :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Interview__489315780]];
+      var elementIndex : Nat__1040412405
+    };
+  stable nextApplicationId : {var value : Nat};
+  stable nextInterviewId : {var value : Nat};
+  stable nextShiftJobId : {var value : Nat};
+  stable shiftJobs :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?ShiftJob__786205881]];
+      var elementIndex : Nat__1040412405
+    };
+  stable userProfiles :
+    {
+      var root : Node__1000929467<Principal, UserProfile__277265826>;
+      var size : Nat__1040412405
+    }
+});
